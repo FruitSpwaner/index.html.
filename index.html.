@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100X Luck Gift Hub</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080713;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{
+ padding:28px;background:#160d2b;
+ border-bottom:2px solid #9b55ff;
+}
+h1{color:#c18aff;text-shadow:0 0 15px #853cff}
+.container{max-width:600px;margin:35px auto;padding:18px}
+.card{
+ background:#171127;border:1px solid #8745d8;
+ border-radius:16px;padding:24px;
+}
+.logo{font-size:50px}
+p{color:#b9afca}
+.codebox{
+ background:#080610;border:1px solid #392653;
+ border-radius:10px;padding:16px;margin:20px 0;
+ text-align:left;overflow-wrap:anywhere;
+ color:#d1a8ff;font-family:monospace;font-size:13px;
+}
+button{
+ width:100%;padding:15px;margin-top:10px;
+ border:0;border-radius:9px;
+ background:linear-gradient(90deg,#7135dd,#bd72ff);
+ color:white;font-weight:bold;font-size:15px;
+ cursor:pointer;
+}
+button:active{transform:scale(.97)}
+#status{color:#bd91ff;margin-top:15px}
+footer{padding:30px;color:#777;font-size:12px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🍇</div>
+ <h1>100X LUCK GIFT HUB</h1>
+ <p>BLOX FRUITS SCRIPT HUB</p>
+</header>
+
+<div class="container">
+ <div class="card">
+
+  <h2>⚡ 100X LUCK SCRIPT</h2>
+  <p>Copy the script below!</p>
+
+  <div class="codebox" id="script">loadstring(game:HttpGet("https://raw.githubusercontent.com/fltxhle/100xluckbloxfruit/refs/heads/main/lua"))()</div>
+
+  <button onclick="copyScript()">
+   📋 COPY SCRIPT
+  </button>
+
+  <p id="status"></p>
+
+ </div>
+</div>
+
+<footer>
+ 100X LUCK GIFT HUB<br><br>
+ Fan-made website • Not affiliated with Roblox
+</footer>
+
+<script>
+async function copyScript(){
+ const code = document.getElementById("script").innerText.trim();
+ try {
+  await navigator.clipboard.writeText(code);
+  document.getElementById("status").innerText =
+  "✓ SCRIPT COPIED SUCCESSFULLY!";
+ } catch(e) {
+  const area = document.createElement("textarea");
+  area.value = code;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand("copy");
+  area.remove();
+  document.getElementById("status").innerText =
+  "✓ SCRIPT COPIED!";
+ }
+}
+</script>
+
+</body>
+</html>
